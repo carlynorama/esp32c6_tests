@@ -4,6 +4,8 @@
 
 A dramatically simplified version of https://github.com/espressif/esp-idf/tree/v5.5.1/examples/get-started/blink
 
+Stripped down to work JUST with the builtin LED and JUST the ESP32-C6.
+
 ## How to Use Example
 
 Before project configuration and build, be sure to set the correct chip target using `idf.py set-target esp32c6`.
