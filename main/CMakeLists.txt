@@ -1,2 +1,2 @@
-idf_component_register(SRCS "simple_blink.c"
+idf_component_register(SRCS "add_button.c"
                        INCLUDE_DIRS ".")
