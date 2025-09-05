@@ -15,6 +15,7 @@
 // Needed for portTICK_PERIOD_MS
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+
 // Needed for io pins
 #include "driver/gpio.h"
 
@@ -29,7 +30,7 @@
 #define MY_BUTTON_PRESSED_STATE 0
 
 // logging prefix
-static const char *TAG = "simple_blink";
+static const char *TAG = "simple_button";
 
 // current state of the LED
 static uint8_t s_led_state = 0;
@@ -59,7 +60,15 @@ static void blink_led(void)
 static void configure_button(void)
 {
     gpio_set_direction(MY_BUTTON_NUM, GPIO_MODE_INPUT);
-    //??? No need to set internal pulls? 
+    //Redundant for boot pin.
+    //MY_BUTTON_PRESSED_STATE == 0
+    gpio_pullup_en(MY_BUTTON_NUM);
+
+    //For use if pin is NOT boot pin, 
+    //and button is active high
+    //MY_BUTTON_PRESSED_STATE == 1
+    //gpio_pulldown_en(MY_BUTTON_NUM);
+    
 }
 
 static uint8_t read_button(){
